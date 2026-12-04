@@ -60,12 +60,24 @@ body {
   text-align: center;
   justify-content: center;
   height: 100vh;
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
   z-index: -999;
   overflow: hidden;
 }
 
+/* area pesan: mengisi sisa ruang, scroll sendiri kalau teks sangat panjang */
+.messages {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
 #waktu {
-  margin: 7rem 1rem 0;
+  flex: none;
+  margin: 3rem 1rem 0;
 }
 
 .messege-box {
@@ -94,10 +106,11 @@ body {
 }
 
 #button {
-  position: absolute;
-  bottom: 7rem;
-  left: 50%;
-  transform: translateX(-50%);
+  flex: none;
+  display: flex;
+  justify-content: center;
+  /* ruang bawah 4.5rem supaya tidak tertimpa badge "Powered by Netlify" */
+  padding: 0.75rem 0 4.5rem;
 }
 
 #button button {
